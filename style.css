@@ -12,12 +12,13 @@
   --sans:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 
   --sky-a:#a9c8ff;--sky-b:#cfddff;--sky-c:#efe6f8;--sky-d:#ffe2da;--sky-e:#ffcdb0;
-  --hill:#9ea3d6;--lum:#fff6d8;--star:0;
+  --lum:#fff6d8;--star:0;--cloud:1;--bird:#6a66a8;
+  --grass:#5fae7c;--grass2:#86c795;--fall1:#e0983f;--fall2:#c9752f;--fall3:#efc04a;--fall4:#b84a35;--fir:#2f8a68;--fir2:#26765a;
   --face1:#2b2a66;--face2:#43418a;--side:#8f8bc9;--under:#6f6bb0;--truss:#8f8ac0;--snow:#fff;
 
-  --ink:#1f2047;--soft:#5a5690;--facade:#fbf9ff;--seam:#e2ddf3;
+  --ink:#1f2047;--soft:#5a5690;--softcard:#5a5690;--facade:#fbf9ff;--seam:#e2ddf3;
   --outer:#a9a3d6;--slab:#8f89c6;--shaft:#d6d2ee;--rail:#b3addb;--parquet:#d9a884;--skirt:#ffffffb8;
-  --road:#cfcae8;--walk:#e6e2f4;--lane:#fff;--curb:#aba5d1;--trunk:#8d86b8;
+  --road:#cfcae8;--roadtext:#4a467f;--walk:#e6e2f4;--lane:#fff;--curb:#aba5d1;--trunk:#8d86b8;
 
   --paper:#fff;--ink2:#2a2755;--soft2:#8d88bb;--line2:#dedaf0;--screen:#f3f1fc;--tile:#fff;--lane2:#efedf8;
   --case:#2a2755;--rim:#2a2755;--dark:#3a3768;--ink3:#3a3768;--metal:#8a8cc0;--desk:#c98d68;--wood:#a06f52;
@@ -36,12 +37,13 @@
 /* ---------- Цвета: ночь ---------- */
 @media(prefers-color-scheme:dark){:root{
   --sky-a:#0a0d26;--sky-b:#1b1c4d;--sky-c:#463671;--sky-d:#8c5288;--sky-e:#e88f8c;
-  --hill:#27254f;--lum:#fff4dc;--star:1;
+  --lum:#fff4dc;--star:1;--cloud:0;--bird:#d9cdf5;
+  --grass:#3f8a68;--grass2:#5aa883;--fall1:#c9832f;--fall2:#a85c26;--fall3:#dba93c;--fall4:#a03d2f;--fir:#2c7a60;--fir2:#22644f;
   --face1:#fff7e6;--face2:#ffd7a6;--side:#c4617e;--under:#7d3f78;--truss:#5a589c;--snow:#eeecff;
 
-  --ink:#f3f0ff;--soft:#bdb8e6;--facade:#171940;--seam:#24275a;
+  --ink:#f3f0ff;--soft:#bdb8e6;--softcard:#e3d3ea;--facade:#171940;--seam:#24275a;
   --outer:#33356c;--slab:#474a8c;--shaft:#12143a;--rail:#33366c;--parquet:#7a4d3f;--skirt:#ffffff1c;
-  --road:#0d0f2d;--walk:#1d1f4a;--lane:#3d4080;--curb:#33366c;--trunk:#45457a;
+  --road:#0d0f2d;--roadtext:#bdb8e6;--walk:#1d1f4a;--lane:#3d4080;--curb:#33366c;--trunk:#45457a;
 
   --paper:#f6f2ff;--screen:#1a1c44;--tile:#2b2e64;--lane2:#e9e5f7;
   --case:#0b0c26;--rim:#5b60ad;--dark:#1b1c42;--ink3:#474a9a;--metal:#8f93c9;--desk:#a8704f;--wood:#74483b;
@@ -54,13 +56,32 @@
   --w-insaf:#1b4a57;--w-shop:#4a2a66;--w-kai:#2a3a82;--w-company:#6b3454;--w-card:#81402f;--w-tools:#2b2e66;--w-vacant:#23254f;--w-lobby:#2f3c5c;--w-lobby2:#235c50;
 }}
 
+/* ---------- Времена года: холмы, газон, кроны, горы. Те же цвета холмов в make.py ---------- */
+:root{--hill:#a5c6b4;--lawn:#9fd39a;--range:url(img/range-spring-light.svg)}
+:root[data-season=winter]{--hill:#aeb5e4;--lawn:#fff;--range:url(img/range-winter-light.svg)}
+:root[data-season=spring]{--hill:#a5c6b4;--lawn:#9fd39a;--leaf:#f0a3c3;--leaf-l:#fbcbdd;--leaf-d:#de88ac;--range:url(img/range-spring-light.svg)}
+:root[data-season=summer]{--hill:#86b99a;--lawn:#83c796;--leaf:#5aa37f;--leaf-l:#83c5a2;--leaf-d:#478a69;--range:url(img/range-summer-light.svg)}
+:root[data-season=autumn]{--hill:#cfb191;--lawn:#dcb56c;--leaf:#e0983f;--leaf-l:#f2bf66;--leaf-d:#c9772f;--range:url(img/range-autumn-light.svg)}
+@media(prefers-color-scheme:dark){
+:root{--hill:#28404f;--lawn:#4a7a63;--range:url(img/range-spring-dark.svg)}
+:root[data-season=winter]{--hill:#2b2b5c;--lawn:#eeecff;--range:url(img/range-winter-dark.svg)}
+:root[data-season=spring]{--hill:#28404f;--lawn:#4a7a63;--leaf:#c9789c;--leaf-l:#e39bb9;--leaf-d:#a85f84;--range:url(img/range-spring-dark.svg)}
+:root[data-season=summer]{--hill:#20464a;--lawn:#2f6b58;--leaf:#2f6b5b;--leaf-l:#438772;--leaf-d:#245549;--range:url(img/range-summer-dark.svg)}
+:root[data-season=autumn]{--hill:#4b3547;--lawn:#8a6232;--leaf:#b9722f;--leaf-l:#d98f3f;--leaf-d:#975524;--range:url(img/range-autumn-dark.svg)}
+}
+
 /* ---------- Основа ---------- */
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 html{overflow-x:clip}
 body{margin:0;background:var(--sky-e);color:var(--ink);font:500 17px/1.5 var(--sans);overflow-x:clip}
 :root[lang=ru] [lang=en],:root[lang=en] [lang=ru]{display:none}
-:root:not([data-season=winter]) .winter{display:none}
+:root[data-season=winter] :is(.spring,.summer,.autumn):not(.winter),
+:root[data-season=spring] :is(.winter,.summer,.autumn):not(.spring),
+:root[data-season=summer] :is(.winter,.spring,.autumn):not(.summer),
+:root[data-season=autumn] :is(.winter,.spring,.summer):not(.autumn),
+:root[data-season=any] :is(.winter,.spring,.summer,.autumn),
+:root:not([data-holiday]) .newyear,:root[data-holiday] .not-newyear{display:none}
 .defs{position:absolute}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 svg{display:block}
@@ -74,22 +95,39 @@ a{color:inherit}
 /* ---------- Небо стоит на месте, дом едет мимо ---------- */
 .sky{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:-1;overflow:hidden;background:linear-gradient(var(--sky-a),var(--sky-b) 24%,var(--sky-c) 46%,var(--sky-d) 62%,var(--sky-e) 78%)}
 .stars{position:absolute;inset:0 0 40%;opacity:var(--star);background:url(img/stars.svg) 50% 0/900px}
-.lum{position:absolute;top:15%;right:17%;width:clamp(44px,5vw,70px);aspect-ratio:1;border-radius:50%;background:var(--lum);box-shadow:0 0 0 clamp(16px,2vw,28px) #fff0cf1c,0 0 90px 40px #fff0cf33}
-.range{position:absolute;inset:auto 0 0;height:80%;background:linear-gradient(transparent 60%,var(--hill) 60%);}
-.range::before{content:"";position:absolute;inset:0;background:url(img/range-light.svg) 50% 0/max(100%,1050px) auto no-repeat}
-@media(prefers-color-scheme:dark){.range::before{background-image:url(img/range-dark.svg)}}
+/* Горы держат пропорции картинки (846 на 330), ниже холм продолжает ровный цвет */
+.range{--rw:max(100vw,1050px);position:absolute;inset:20% 0 0}
+.range::before{content:"";position:absolute;top:0;left:50%;width:var(--rw);height:calc(var(--rw)*.39);transform:translateX(-50%);background:var(--range) 0 0/100% 100% no-repeat}
+.range::after{content:"";position:absolute;inset:calc(var(--rw)*.385) 0 0;background:var(--hill)}
 .sky::after{content:"";position:absolute;inset:auto 0 0;height:210px;background:url(img/city-light.svg) 50% 100%/760px 210px repeat-x}
 @media(prefers-color-scheme:dark){.sky::after{background-image:url(img/city-dark.svg)}}
-.flakes i{position:absolute;inset:-100% 0 0;background:url(img/flakes.svg) 0 0/520px 520px;animation:fall 24s linear infinite}
-.flakes i+i{background-size:760px 760px;animation-duration:17s;opacity:.8}
-.flakes i+i+i{background-size:1100px 1100px;animation-duration:12s;opacity:.7}
-@keyframes fall{to{transform:translateY(50%)}}
+.cloud{position:absolute;width:clamp(84px,11vw,170px);opacity:calc(var(--cloud)*.9);animation:cloud 70s ease-in-out infinite alternate}
+.c1{top:3%;left:9%}.c2{top:21%;left:58%;width:clamp(60px,7vw,110px);animation-duration:95s}.c3{top:30%;right:3%;width:clamp(70px,8vw,130px);animation-duration:80s}
+@keyframes cloud{to{transform:translateX(70px)}}
+.wedge{position:absolute;top:12%;left:100%;width:clamp(120px,14vw,190px);animation:fly 48s linear infinite}
+@keyframes fly{to{transform:translate(calc(-100vw - 220px),40px)}}
+.glider{position:absolute;top:27%;left:47%;width:clamp(48px,5vw,76px);opacity:calc(1 - var(--star));animation:glide 54s linear -9s infinite}
+@keyframes glide{to{transform:translate(62vw,-20vh)}}
+.shoot{position:absolute;top:9%;left:46%;width:120px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);transform:rotate(18deg);opacity:0;animation:shoot 15s ease-in 6s infinite}
+@media(prefers-color-scheme:light){.shoot{display:none}}
+@keyframes shoot{0%{opacity:0;translate:-90px -30px}1.5%{opacity:1}5%,100%{opacity:0;translate:150px 50px}}
+/* Падает ровно на целое число плиток, поэтому шва не видно */
+.fall i{position:absolute;inset:calc(var(--h)*-1) 0 0 calc(var(--w)*-1);background:var(--pic) 0 0/var(--w) var(--h);animation:fall var(--t) linear infinite}
+@keyframes fall{to{transform:translate(var(--x,0px),var(--h))}}
+.snowfall i{--pic:url(img/flakes.svg);--w:520px;--h:520px;--t:15s}
+.snowfall i+i{--w:760px;--h:760px;--t:15s;opacity:.8}
+.snowfall i+i+i{--w:1100px;--h:1100px;--t:14s;opacity:.7}
+.petals i{--pic:url(img/petals.svg);--w:310px;--h:620px;--x:310px;--t:26s}
+.petals i+i{--w:460px;--h:920px;--x:460px;--t:27s;opacity:.85}
+.foliage i{--pic:url(img/leaves.svg);--w:420px;--h:840px;--x:420px;--t:30s}
+.foliage i+i{--w:640px;--h:1280px;--x:640px;--t:32s;opacity:.9}
 
 /* ---------- Крыша с именем ---------- */
 .roof,.house{width:min(1240px,100%);margin-inline:auto;position:relative}
 @media(min-width:900px){.roof,.house{width:min(1240px,100% - 9vw)}}
 .roof{padding:clamp(76px,13vh,150px) calc(var(--lift) + var(--wall)*2 + 2vw) 0 clamp(14px,2.4vw,34px)}
-.sign-art{width:min(100%,104vh,860px);height:auto;overflow:visible;margin-bottom:-2px}
+.roof h1{position:relative;z-index:1;pointer-events:none}.ltr{pointer-events:auto}
+.sign-art{width:min(100%,104vh,860px);height:auto;overflow:visible}
 .truss path{fill:none;stroke:var(--truss);stroke-width:3.2}.truss .thin{stroke-width:1.5}.truss .feet{fill:var(--truss);stroke:none}
 .ltr{cursor:pointer}.left{fill:var(--side)}.under{fill:var(--under)}.face{fill:url(#face);animation:lit .7s linear calc(var(--i)*80ms + .2s) backwards}.snow{fill:var(--snow)}
 .ltr.off .face{opacity:.28}
@@ -97,6 +135,14 @@ a{color:inherit}
 @keyframes lit{0%{opacity:.2}25%{opacity:1}35%{opacity:.3}55%{opacity:1}65%{opacity:.5}}
 .buzz .face{animation:lit .9s linear backwards,buzz 13s steps(1) 6s infinite}
 @keyframes buzz{0%,92%,94%,97%,100%{opacity:1}93%,95.5%{opacity:.35}}
+.lum{position:absolute;top:clamp(56px,11vh,120px);right:calc(var(--lift)*1.1 + 5%);width:clamp(96px,10vw,140px);padding:0;border:0;background:none;border-radius:50%;cursor:pointer;touch-action:manipulation}
+.lum svg{width:100%;height:auto;overflow:visible;transition:transform .5s}
+.lum:hover svg{transform:scale(1.06)}
+.lum .halo{fill:#fff0cf;opacity:.2}.lum .disc{fill:var(--lum)}.lum .phase{display:none}
+@media(prefers-color-scheme:dark){.lum .halo{opacity:.12}.lum .disc{fill:#3b3670}.lum .phase{display:inline}.phase path{fill:var(--lum)}}
+.spot{display:none}
+@media(min-width:1000px){.spot{display:block;position:absolute;right:calc(var(--lift) + var(--wall)*2 + 3%);bottom:-2px;width:clamp(96px,10.5vw,150px);height:auto;overflow:visible}}
+.kite{transform-origin:150px 160px;animation:kite 5s ease-in-out infinite alternate}@keyframes kite{from{transform:rotate(-4deg)}to{transform:rotate(7deg)}}
 .engine{position:absolute;right:0;bottom:0;width:calc(var(--lift) + var(--wall)*2);height:auto;overflow:visible}
 .langs{position:absolute;top:clamp(14px,2.6vh,26px);right:clamp(14px,2vw,20px);display:flex;font-weight:700;font-size:15px;background:var(--facade);border-radius:99px;padding:4px}
 .langs a{min-width:46px;padding:12px;border-radius:99px;text-align:center;text-decoration:none;line-height:1.3}
@@ -106,15 +152,17 @@ a{color:inherit}
 .house{border:solid var(--outer);border-width:0 var(--wall);background:var(--slab)}
 .house>:not(.shaft){margin-right:calc(var(--lift) + var(--wall));position:relative}
 .shaft{position:absolute;inset:0 0 0 auto;overflow:clip;border:solid var(--outer);border-width:0 0 0 var(--wall);width:calc(var(--lift) + var(--wall));background:linear-gradient(90deg,transparent 24%,var(--rail) 24% 27%,transparent 27% 73%,var(--rail) 73% 76%,transparent 76%) var(--shaft)}
-.cabin{position:sticky;top:calc(50vh - var(--lift)*.75);z-index:3;width:86%;margin:0 auto;border-radius:clamp(5px,.7vw,9px);background:var(--warm);padding:clamp(3px,.45vw,5px)}
+.cabin{display:block;border:0;font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;position:sticky;top:calc(50vh - var(--lift)*.75);z-index:3;width:86%;margin:0 auto;border-radius:clamp(5px,.7vw,9px);background:var(--warm);padding:clamp(3px,.45vw,5px)}
 .rope{position:sticky;top:calc(50vh - var(--lift)*.75);height:0;z-index:1}
 .rope::before{content:"";position:absolute;left:calc(50% - 1px);bottom:0;width:2px;height:6000px;background:var(--metal)}
 .cabin b{display:block;font:800 clamp(11px,1.2vw,15px)/1 var(--mono);text-align:center;color:var(--mint);background:var(--case);border-radius:4px;padding:.3em 0;margin-bottom:clamp(3px,.45vw,5px)}
 .cabin svg{width:100%;height:auto;border-radius:3px}
-.open{display:none}
+.open{display:none}.cabin:hover .open,.cabin:focus-visible .open{display:inline}.cabin:hover .shut,.cabin:focus-visible .shut{display:none}
 
 .attic{background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 2px),var(--seam) calc(25% - 2px) 25%) var(--facade);padding:clamp(18px,2.4vw,34px) var(--gap) clamp(24px,3vw,40px);display:grid;gap:clamp(20px,3vw,48px);grid-template-columns:minmax(0,1fr) minmax(0,330px);align-items:end}
-.drift{position:absolute;left:calc(var(--wall)*-1.6);bottom:100%;width:calc(100% + var(--wall)*3)}
+.attic>.edge{position:absolute;z-index:2;left:calc(var(--wall)*-1.6);bottom:100%;width:calc(100% + var(--wall)*3)}
+.garland{position:absolute;top:0;left:0}[data-holiday] .attic{padding-top:clamp(34px,3.4vw,46px)}
+.bulb{animation:bulb 2.4s steps(3) calc(var(--i)*-.6s) infinite}@keyframes bulb{50%{opacity:.3}}
 .horns{grid-column:1/-1;margin-bottom:-4px}
 .lead{font-size:clamp(20px,2vw,25px);line-height:1.35;font-weight:700;text-wrap:pretty;max-width:27em}
 .intro p+p{margin-top:.7em;color:var(--soft)}
@@ -149,7 +197,7 @@ dt{font-weight:700}dd+dt{margin-top:.55em}dd{color:var(--soft);line-height:1.4}
 .shop{--w:var(--w-shop);background-image:repeating-linear-gradient(90deg,var(--pat) 0 3px,transparent 3px 26px)}
 .career{--w:var(--w-kai);background-image:radial-gradient(var(--pat) 2.6px,transparent 3px);background-size:26px 26px}
 .company{--w:var(--w-company);background-image:repeating-linear-gradient(45deg,var(--pat) 0 12px,transparent 12px 24px)}
-.card{--w:var(--w-card);background-image:linear-gradient(var(--pat) 2px,transparent 2px),linear-gradient(90deg,var(--pat) 2px,transparent 2px);background-size:34px 34px}
+.card{--w:var(--w-card);--soft:var(--softcard);background-image:linear-gradient(var(--pat) 2px,transparent 2px),linear-gradient(90deg,var(--pat) 2px,transparent 2px);background-size:34px 34px}
 .tools{--w:var(--w-tools)}
 .vacant{--w:var(--w-vacant);background-image:var(--brick)}
 .lobby{--w:var(--w-lobby);background-image:linear-gradient(transparent calc(100% - 210px),#fff calc(100% - 210px) calc(100% - 205px),var(--w-lobby2) calc(100% - 205px))}
@@ -170,14 +218,31 @@ dt{font-weight:700}dd+dt{margin-top:.55em}dd{color:var(--soft);line-height:1.4}
 .try output{min-width:7.4em;padding:0 14px;height:48px;border-radius:12px;background:var(--paper);color:var(--ink2);font:800 20px/48px var(--mono);text-align:center;letter-spacing:-.03em}
 
 /* ---------- Улица ---------- */
-.street{position:relative;margin-top:-2px;box-shadow:0 8px 0 var(--road);background:linear-gradient(var(--snow) 0 5px,var(--walk) 5px 46px,var(--curb) 46px 51px,var(--road) 51px)}
-.street p{position:relative;max-width:1240px;margin:0 auto;padding:128px clamp(18px,5vw,40px) 34px;text-align:center;font-size:16px;color:var(--soft);text-wrap:balance}
+.street{position:relative;margin-top:-2px;box-shadow:0 8px 0 var(--road);background:linear-gradient(var(--lawn) 0 7px,var(--walk) 7px 46px,var(--curb) 46px 51px,var(--road) 51px)}
+.street p{position:relative;max-width:1240px;margin:0 auto;padding:128px clamp(18px,5vw,40px) 34px;text-align:center;font-size:16px;color:var(--roadtext);text-wrap:balance}
 .street a{font-weight:700;color:var(--ink)}
 .lane{position:absolute;top:92px;left:0;right:0;height:3px;background:repeating-linear-gradient(90deg,var(--lane) 0 34px,transparent 34px 66px)}
 .bus{position:absolute;top:58px;left:0;width:92px;height:auto;overflow:visible;animation:drive 26s linear -7s infinite}
 @keyframes drive{from{transform:translateX(-140px)}to{transform:translateX(calc(100vw + 60px))}}
 .yard{position:absolute;bottom:100%;width:auto;height:250px;margin-bottom:-6px;overflow:visible;display:none}
 @media(min-width:1180px){.yard{display:block}.yard.l{right:calc(50% + min(620px,45.5vw) + 4px)}.yard.r{left:calc(50% + min(620px,45.5vw) + 4px)}}
+
+/* ---------- Невысокий экран ноутбука: кнопка видна без прокрутки ---------- */
+@media(min-width:900px) and (max-height:820px){
+  .roof{padding-top:clamp(34px,7vh,58px)}
+  .sign-art{width:min(100%,82vh,860px)}
+  .attic{padding-top:14px;padding-bottom:22px;row-gap:14px}
+  [data-holiday] .attic{padding-top:30px}
+  .horns{margin-bottom:0}
+  .lum{width:clamp(80px,14vh,110px)}.spot{width:clamp(84px,17vh,130px)}
+}
+
+/* ---------- Страница 404 ---------- */
+.stuck{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:var(--lift) minmax(0,26em);justify-content:center;align-items:center;gap:var(--gap);padding-inline:max(5vw,16px)}
+.stuck .shaft{position:relative;inset:auto;align-self:stretch;width:var(--lift);border-width:0}
+.stuck .cabin{position:absolute;top:44%;left:7%;transform:rotate(-7deg);cursor:default}.stuck .rope{position:absolute;top:44%;left:0;right:0}
+.stuck .text{padding:26px;border-radius:14px;background:var(--facade);box-shadow:0 0 0 var(--wall) var(--outer)}
+.stuck h1{font:800 clamp(28px,4vw,42px)/1.1 var(--mono);letter-spacing:-.045em}.stuck .plate{margin-top:20px;padding-left:20px}
 
 /* ---------- Телефон ---------- */
 .rail{display:none}
@@ -188,8 +253,10 @@ dt{font-weight:700}dd+dt{margin-top:.55em}dd{color:var(--soft);line-height:1.4}
 }
 @media(max-width:560px){
   .plate{font-size:17px}
-  .drift{transform:scaleY(.45);transform-origin:0 100%}
-  .lum{top:9%;right:32%}
+  .attic>.edge{width:calc(218% + var(--wall)*3);transform:scale(.46);transform-origin:0 100%}
+  .garland{width:167%;transform:scale(.6);transform-origin:0 0}
+  .lum{top:46px;right:33%;width:84px}
+  .range{--rw:1120px;top:88px}.range::before{left:calc(50% + 74px)}
   .intro .plate,.plates .plate{width:100%}
   .insaf>svg{width:126%;margin-inline:-7.5% -18.5%}
   .shop>svg{width:172%;margin-inline:0 -72%}

@@ -14,6 +14,23 @@ all('[data-lang]').forEach((link) => link.addEventListener('click', (event) => {
 // Буквы на крыше гаснут и загораются по клику
 all('.ltr').forEach((letter) => letter.addEventListener('click', () => letter.classList.toggle('off')))
 
+// Солнце или луна меняют время года
+const year = ['winter', 'spring', 'summer', 'autumn']
+one('#season').addEventListener('click', () => {
+  html.dataset.season = year[(year.indexOf(html.dataset.season) + 1) % 4]
+  delete html.dataset.holiday
+})
+
+// Луна в сегодняшней фазе. Точка отсчёта: новолуние 6 января 2000 года
+const phase = (Date.now() / 864e5 - 10962.76) / 29.530588853 % 1
+const bulge = Math.cos(2 * Math.PI * phase), full = bulge < 0
+one('#moon').setAttribute('d', phase < .5
+  ? `M0-34A34 34 0 0 1 0 34A${Math.abs(bulge) * 34} 34 0 0 ${full ? 1 : 0} 0-34Z`
+  : `M0-34A34 34 0 0 0 0 34A${Math.abs(bulge) * 34} 34 0 0 ${full ? 0 : 1} 0-34Z`)
+
+// Лифт возвращает наверх
+one('#up').addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }))
+
 // Номер этажа в лифте
 const watch = new IntersectionObserver((seen) => seen.forEach((it) => {
   if (it.isIntersecting) one('#floor').textContent = it.target.dataset.n
